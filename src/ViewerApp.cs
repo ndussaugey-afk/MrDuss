@@ -494,7 +494,7 @@ namespace Viewer3D
         Button Btn(string text, string tip, RoutedEventHandler click)
         {
             var b = new Button { Content = text, ToolTip = tip };
-            b.Click += click;
+            if (click != null) b.Click += click;   // un bouton sans action (branchée ensuite) ne doit pas planter (v2.34)
             return b;
         }
 
