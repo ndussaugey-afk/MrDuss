@@ -1,0 +1,44 @@
+1
+00:00:00,300 --> 00:00:10,656
+Voici Monsieur Duss, un logiciel gratuit pour l'impression 3D multicolore. J'ouvre un modèle : ici, un sapin de Noël en 3MF.
+
+2
+00:00:11,420 --> 00:00:17,336
+Un clic sur « Couleurs d'origine » : Monsieur Duss reprend les couleurs peintes dans le fichier.
+
+3
+00:00:18,060 --> 00:00:26,088
+« Proposer des couleurs » découpe le modèle en zones et propose plusieurs mises en couleur, avec les bobines chargées dans l'imprimante.
+
+4
+00:00:26,860 --> 00:00:31,696
+Je clique sur une proposition : le modèle se recolore aussitôt.
+
+5
+00:00:32,460 --> 00:00:42,336
+« Dégradés Full Spectrum » : je choisis mes bobines, deux, trois, quatre ou plus, et Monsieur Duss crée des dégradés en les mélangeant couche par couche.
+
+6
+00:00:43,100 --> 00:00:48,440
+Avec seulement quatre bobines, le Full Spectrum donne des dizaines de teintes.
+
+7
+00:00:49,180 --> 00:00:57,424
+Ici, les bobines de l'imprimante choisie. Monsieur Duss calcule le filament de chacune, la durée et le coût.
+
+8
+00:00:58,140 --> 00:01:03,024
+L'interface parle français, anglais, espagnol et chinois.
+
+9
+00:01:03,740 --> 00:01:13,304
+Enfin, « Envoyer au slicer » ouvre le modèle avec ses couleurs dans Snapmaker Orca, Anycubic Slicer Next, Flash Studio ou OrcaSlicer.
+
+10
+00:01:14,060 --> 00:01:20,024
+Monsieur Duss transforme aussi une image en plaque colorée ou en lithophanie, prête à imprimer.
+
+11
+00:01:20,780 --> 00:01:30,200
+Monsieur Duss est gratuit, hors ligne et open source. Le lien de téléchargement est dans la description. Bonne impression !
+

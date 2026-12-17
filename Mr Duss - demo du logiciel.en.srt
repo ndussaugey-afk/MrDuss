@@ -1,0 +1,44 @@
+1
+00:00:00,300 --> 00:00:10,656
+Meet Mr Duss, free software for multicolour 3D printing. I open a model: here, a Christmas tree in 3MF.
+
+2
+00:00:11,420 --> 00:00:17,336
+One click on "Original colours": Mr Duss picks up the colours painted in the file.
+
+3
+00:00:18,060 --> 00:00:26,088
+"Suggest colours" splits the model into zones and offers several colour schemes, using the spools loaded in the printer.
+
+4
+00:00:26,860 --> 00:00:31,696
+I click on a scheme: the model is recoloured instantly.
+
+5
+00:00:32,460 --> 00:00:42,336
+"Full Spectrum gradients": I choose my spools, two, three, four or more, and Mr Duss creates gradients by mixing them layer by layer.
+
+6
+00:00:43,100 --> 00:00:48,440
+With just four spools, Full Spectrum gives dozens of shades.
+
+7
+00:00:49,180 --> 00:00:57,424
+Here are the spools of the chosen printer. Mr Duss works out the filament for each one, the print time and the cost.
+
+8
+00:00:58,140 --> 00:01:03,024
+The interface speaks French, English, Spanish and Chinese.
+
+9
+00:01:03,740 --> 00:01:13,304
+Finally, "Send to slicer" opens the model with its colours in Snapmaker Orca, Anycubic Slicer Next, Flash Studio or OrcaSlicer.
+
+10
+00:01:14,060 --> 00:01:20,024
+Mr Duss also turns an image into a colour plate or a lithophane, ready to print.
+
+11
+00:01:20,780 --> 00:01:30,200
+Mr Duss is free, offline and open source. The download link is in the description. Happy printing!
+

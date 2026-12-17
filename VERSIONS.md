@@ -4,6 +4,12 @@ Chaque modification du programme reçoit un numéro de version ici. Une copie de
 `I:\Monsieur Duss développement programme 2026 décembre\6 - Versions\`.
 Rien n'est publié (GitHub, forums, réseaux) sans l'accord de Nicolas Dussaugey.
 
+## v2.33 — 17/12/2026
+
+- **« Peinture 3D couleur » propose de nouveau de peindre l'objet** : quand un objet 3D est ouvert, le bouton ouvre un petit menu. En premier, « Peindre l'objet 3D au pinceau, avec les couleurs Full Spectrum » : le pinceau s'ouvre tout de suite, avec les couleurs de tes bobines et leurs mélanges Full Spectrum, et l'autocollant à poignées façon Inkscape. En second, « Faire une plaque peinte à partir d'une photo… » (l'ancienne fenêtre de choix de photo). Sans objet ouvert, le bouton va directement à la photo. Traduit en anglais, espagnol et chinois.
+- Démo filmée : la vue 3D est plus éloignée (on voit l'objet entier), et la fin n'est plus coupée.
+- Notice FR / EN / 中文 : la nouvelle vidéo de démo du logiciel, la case Mr Duss et les dégradés avec les bobines choisies.
+
 ## v2.32 — 17/12/2026
 
 - **Dégradés Full Spectrum avec les bobines de ton choix** : le bouton ouvre une petite fenêtre où tu coches les bobines à mélanger (celles que tu as, hors service exclues) et le nombre de bobines par dégradé : 2, 3, 4 ou plus, ou « toutes les bobines cochées ensemble ». Exemple : noir → marron → or → blanc en un seul dégradé de 4 bobines. Chaque palier reste un mélange Full Spectrum (100 %, 85/15, 70/30…). Le choix est retenu par machine. Avec une seule bobine, pas de dégradé (couleur unie). Traduit en anglais, espagnol et chinois.

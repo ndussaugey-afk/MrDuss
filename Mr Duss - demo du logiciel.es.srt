@@ -1,0 +1,44 @@
+1
+00:00:00,300 --> 00:00:10,656
+Te presento Mr Duss, un programa gratuito para la impresión 3D multicolor. Abro un modelo: aquí, un árbol de Navidad en 3MF.
+
+2
+00:00:11,420 --> 00:00:17,336
+Un clic en «Colores originales»: Mr Duss recupera los colores pintados en el archivo.
+
+3
+00:00:18,060 --> 00:00:26,088
+«Proponer colores» divide el modelo en zonas y propone varias combinaciones, con las bobinas cargadas en la impresora.
+
+4
+00:00:26,860 --> 00:00:31,696
+Hago clic en una propuesta: el modelo cambia de color al instante.
+
+5
+00:00:32,460 --> 00:00:42,336
+«Degradados Full Spectrum»: elijo mis bobinas, dos, tres, cuatro o más, y Mr Duss crea degradados mezclándolas capa a capa.
+
+6
+00:00:43,100 --> 00:00:48,440
+Con solo cuatro bobinas, el Full Spectrum da decenas de tonos.
+
+7
+00:00:49,180 --> 00:00:57,424
+Aquí están las bobinas de la impresora elegida. Mr Duss calcula el filamento de cada una, el tiempo y el coste.
+
+8
+00:00:58,140 --> 00:01:03,024
+La interfaz habla francés, inglés, español y chino.
+
+9
+00:01:03,740 --> 00:01:13,304
+Por último, «Enviar al slicer» abre el modelo con sus colores en Snapmaker Orca, Anycubic Slicer Next, Flash Studio u OrcaSlicer.
+
+10
+00:01:14,060 --> 00:01:20,024
+Mr Duss también convierte una imagen en una placa de colores o una litofanía, lista para imprimir.
+
+11
+00:01:20,780 --> 00:01:30,200
+Mr Duss es gratuito, sin conexión y de código abierto. El enlace de descarga está en la descripción. ¡Feliz impresión!
+
