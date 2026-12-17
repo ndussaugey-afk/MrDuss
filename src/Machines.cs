@@ -1418,30 +1418,37 @@ namespace Mesh3D
         /// pied fondu, du centre vers le bord, ombré, chevrons, sommet fondu, inversé, mosaïque — calculées pièce par pièce.
         /// Une pièce plate (plaque, lettre couchée) prend ses dégradés vue de dessus.
         /// </summary>
-        public static List<ColorScheme> Gradients(Segmentation seg, Machine m, int steps, int count)
+        public static List<ColorScheme> Gradients(Segmentation seg, Machine m, int steps, int count, IList<int> chosen = null, IList<int> sizes = null)
         {
             var res = new List<ColorScheme>();
             if (seg == null || m == null) return res;
             var use = Enumerable.Range(0, m.Spools.Count).Where(i => m.CanUse(i)).ToList();
-            if (use.Count < 2) return res;
+            // bobines choisies par la personne (v2.32) ; sinon toutes celles utilisables
+            var pool = chosen == null ? use : chosen.Where(i => use.Contains(i)).Distinct().ToList();
+            if (pool.Count < 2) pool = use;
+            if (pool.Count < 2) return res;
             steps = Math.Max(3, Math.Min(30, steps));
             Func<int, double[]> lab = i => MachineStore.Lab(m.Spools[i].Rgb);
             Func<int, int, double> dE = (i, j) => { double[] a = lab(i), b = lab(j); return Math.Sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2])); };
-            // couleurs : paires puis trios de bobines bien différentes, du plus foncé au plus clair
-            var pairs = new List<int[]>(); var trios = new List<int[]>();
-            for (int a = 0; a < use.Count; a++)
-                for (int b = a + 1; b < use.Count; b++)
+            // couleurs : groupes de 2, 3, 4… bobines bien différentes, du plus foncé au plus clair
+            var want = (sizes ?? new[] { 2, 3 }).Where(z => z >= 2 && z <= pool.Count).Distinct().OrderBy(z => z).ToList();
+            if (want.Count == 0) want.Add(2);
+            var bySize = new List<List<int[]>>();
+            foreach (int z in want)
+            {
+                var lst = new List<int[]>();
+                foreach (var comb in Combos(pool, z))
                 {
-                    if (dE(use[a], use[b]) >= 8) pairs.Add(new[] { use[a], use[b] }.OrderBy(i => lab(i)[0]).ToArray());
-                    for (int c3 = b + 1; c3 < use.Count; c3++)
-                    {
-                        var t3 = new[] { use[a], use[b], use[c3] }.OrderBy(i => lab(i)[0]).ToArray();
-                        if (dE(t3[0], t3[1]) >= 8 && dE(t3[1], t3[2]) >= 8) trios.Add(t3);
-                    }
+                    var o = comb.OrderBy(i => lab(i)[0]).ToArray();
+                    bool ok = true;
+                    for (int q = 0; q + 1 < o.Length && ok; q++) if (dE(o[q], o[q + 1]) < 8) ok = false;
+                    if (ok) lst.Add(o);
+                    if (lst.Count >= 300) break;
                 }
-            pairs = pairs.OrderByDescending(p => dE(p[0], p[1])).ToList();
+                bySize.Add(lst.OrderByDescending(o => { double sum = 0; for (int q = 0; q + 1 < o.Length; q++) sum += dE(o[q], o[q + 1]); return sum; }).ToList());
+            }
             var sets = new List<int[]>();
-            for (int i = 0; i < Math.Max(pairs.Count, trios.Count); i++) { if (i < pairs.Count) sets.Add(pairs[i]); if (i < trios.Count) sets.Add(trios[i]); }
+            for (int i = 0; i < bySize.Max(l => l.Count); i++) foreach (var l in bySize) if (i < l.Count) sets.Add(l[i]);
             if (sets.Count == 0) return res;
 
             // repère de chaque triangle dans SA pièce : hauteur, largeur, profondeur, angle autour, distance au centre
@@ -1495,9 +1502,26 @@ namespace Mesh3D
                     var sp = sets[(p + round) % sets.Count];
                     string key = p + ":" + string.Join(",", sp);
                     if (!done.Add(key)) continue;
-                    res.Add(GradientScheme(seg, m, sp, steps, pats[p].Item1, pats[p].Item2, pats[p].Item3));
+                    res.Add(GradientScheme(seg, m, sp, Math.Min(30, Math.Max(steps, 2 * sp.Length - 1)), pats[p].Item1, pats[p].Item2, pats[p].Item3));
                 }
             return res;
+        }
+
+        /// <summary>Toutes les combinaisons de k bobines prises dans pool (ordre conservé).</summary>
+        static IEnumerable<int[]> Combos(List<int> pool, int k)
+        {
+            if (k < 1 || k > pool.Count) yield break;
+            var idx = new int[k];
+            for (int i = 0; i < k; i++) idx[i] = i;
+            while (true)
+            {
+                yield return idx.Select(i => pool[i]).ToArray();
+                int p = k - 1;
+                while (p >= 0 && idx[p] == pool.Count - k + p) p--;
+                if (p < 0) yield break;
+                idx[p]++;
+                for (int q = p + 1; q < k; q++) idx[q] = idx[q - 1] + 1;
+            }
         }
 
         /// <summary>Un dégradé : paliers de mélange le long des bobines sp (2 ou 3), posés selon f(triangle) entre 0 et 1.</summary>

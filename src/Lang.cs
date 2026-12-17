@@ -540,6 +540,17 @@ Durée et coût estimés du plateau|Estimated plate time and cost|Duración y co
 ~ : il faut ≈ |: needs ≈ |: necesita ≈ |：需要约
 ~Indique ce qui reste sur la bobine (en g) pour savoir s'il faudra en changer.|Enter what is left on the spool (in g) to know if it must be changed.|Indica lo que queda en la bobina (en g) para saber si habrá que cambiarla.|输入耗材剩余量（克），以判断是否需要更换。
 ~ (estimation)| (estimate)| (estimación)| （估算）
+Mr Duss — dégradés Full Spectrum|Mr Duss — Full Spectrum gradients|Mr Duss — degradados Full Spectrum|Mr Duss — Full Spectrum 渐变
+Bobines à mélanger dans les dégradés (coche celles que tu veux) :|Spools to blend in the gradients (tick the ones you want):|Bobinas que mezclar en los degradados (marca las que quieras):|渐变中要混合的耗材（勾选你想要的）：
+Nombre de bobines dans chaque dégradé :|Number of spools in each gradient:|Número de bobinas en cada degradado:|每个渐变使用的耗材数量：
+toutes les bobines cochées ensemble|all ticked spools together|todas las bobinas marcadas juntas|所有勾选的耗材一起
+Avec une seule bobine, pas de dégradé : c'est une couleur unie (bouton « Couleur unique »). Chaque palier du dégradé est un mélange Full Spectrum (100 %, 85/15, 70/30…) ; « Couleurs max » règle le nombre de paliers.|With a single spool there is no gradient: it is a plain colour (“Single colour” button). Each step of the gradient is a Full Spectrum mix (100 %, 85/15, 70/30…); “Max colours” sets the number of steps.|Con una sola bobina no hay degradado: es un color liso (botón «Color único»). Cada escalón del degradado es una mezcla Full Spectrum (100 %, 85/15, 70/30…); «Colores máx.» ajusta el número de escalones.|只有一卷耗材时无法渐变：那是纯色（“单一颜色”按钮）。渐变的每一级都是 Full Spectrum 混色（100 %、85/15、70/30…）；“最多颜色”设置级数。
+Coche au moins deux bobines pour faire un dégradé.|Tick at least two spools to make a gradient.|Marca al menos dos bobinas para hacer un degradado.|请至少勾选两卷耗材来生成渐变。
+Coche au moins un nombre de bobines par dégradé.|Tick at least one number of spools per gradient.|Marca al menos un número de bobinas por degradado.|请至少勾选一个每个渐变的耗材数量。
+Dégradés Full Spectrum : choisis une machine et coche « Mélanges Full Spectrum ».|Full Spectrum gradients: choose a machine and tick “Full Spectrum mixes”.|Degradados Full Spectrum: elige una máquina y marca «Mezclas Full Spectrum».|Full Spectrum 渐变：请选择一台机器并勾选“Full Spectrum 混色”。
+Propose des dégradés entre les bobines que tu choisis : 2, 3, 4 bobines ou plus (100 %, 85/15, 70/30… 100 %).|Suggests gradients between the spools you choose: 2, 3, 4 spools or more (100 %, 85/15, 70/30… 100 %).|Propone degradados entre las bobinas que elijas: 2, 3, 4 bobinas o más (100 %, 85/15, 70/30… 100 %).|在你选择的耗材之间生成渐变：2、3、4 卷或更多（100 %、85/15、70/30… 100 %）。
+~ (hors service)| (out of service)| (fuera de servicio)|（停用）
+Fabriquer un monde en couleur|Making a world in colour|Fabricar un mundo en color|打造多彩世界
 ℹ Pas encore de proposition de couleurs affichée : tout est compté sur la bobine 1. Clique sur « Couleurs d'origine » ou choisis une proposition pour voir la part de chaque bobine.|ℹ No colour suggestion shown yet: everything is counted on spool 1. Click “Original colours” or choose a suggestion to see each spool's share.|ℹ Todavía no se muestra ninguna propuesta de colores: todo se cuenta en la bobina 1. Haz clic en «Colores originales» o elige una propuesta para ver la parte de cada bobina.|ℹ 尚未显示配色方案：全部计入耗材 1。点击“原始颜色”或选择一个方案，即可查看每个耗材的用量。
 ~ » (|” (|» (|”（
 1 (sans coupe)|1 (no cut)|1 (sin corte)|1（不切割）

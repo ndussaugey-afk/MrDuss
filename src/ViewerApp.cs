@@ -273,6 +273,7 @@ namespace Viewer3D
                     continue;
                 }
                 if (args[i] == "--machine-test" && i + 1 < args.Length) { ViewerWindow.CaptureMachine = args[++i]; continue; }
+                if (args[i] == "--demo" && i + 1 < args.Length) { ViewerWindow.DemoDir = args[++i]; continue; }
                 if (args[i] == "--envoi-test" && i + 1 < args.Length) { ViewerWindow.CaptureSend = args[++i]; ViewerWindow.CaptureWithColors = true; continue; }
                 if (args[i] == "--simuler-ia" && i + 1 < args.Length) { ViewerWindow.CaptureSimulated = args[++i]; continue; }
                 if (args[i] == "--images-test" && i + 1 < args.Length) { ViewerWindow.CaptureImagesDir = args[++i]; continue; }
@@ -547,6 +548,8 @@ namespace Viewer3D
             foreach (var ln in Lang.Names) langBox.Items.Add("🌐 " + ln);
             langBox.SelectedIndex = Lang.Current;
             langBox.SelectionChanged += delegate { Lang.Set(langBox.SelectedIndex); };
+            _langBoxRef = langBox;
+            langBox.SelectionChanged += delegate { if (_brandTag != null) _brandTag.Refresh(); };
             langSp.Children.Add(langBox);
             DockPanel.SetDock(langSp, Dock.Right); topBar.Children.Add(langSp);
             var barScroll = new ScrollViewer { Content = bar, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled };
@@ -580,7 +583,35 @@ namespace Viewer3D
             {
                 // à droite : seulement le nom du fichier, le format et la taille (les couleurs remontent)
                 _infoFile.Foreground = _info.Foreground; _infoFile.Margin = new Thickness(0, 6, 0, 0); _infoFile.TextWrapping = TextWrapping.Wrap; _infoFile.LineHeight = 20;
-                var fileSp = new StackPanel(); fileSp.Children.Add(_title); fileSp.Children.Add(_infoFile);
+                // case « Mr Duss » à part, juste au-dessus du nom du fichier : petit logo + texte écrit au filament (v2.31)
+                {
+                    var brand = new Grid();
+                    brand.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                    brand.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+                    try
+                    {
+                        var logoSt = System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream("MrDuss.logo.png");
+                        if (logoSt != null)
+                        {
+                            var bi = new BitmapImage(); bi.BeginInit(); bi.StreamSource = logoSt; bi.CacheOption = BitmapCacheOption.OnLoad; bi.EndInit(); bi.Freeze();
+                            brand.Children.Add(new System.Windows.Controls.Image { Source = bi, Width = 48, Height = 48, VerticalAlignment = VerticalAlignment.Center });
+                        }
+                    }
+                    catch { }
+                    brand.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+                    brand.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+                    var name = new FilamentLabel("Mr Duss", 32) { Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+                    Grid.SetColumn(name, 1); brand.Children.Add(name);
+                    _brandTag = new FilamentLabel("Fabriquer un monde en couleur", 16) { Margin = new Thickness(0, 4, 0, 0), HorizontalAlignment = HorizontalAlignment.Center };
+                    Grid.SetRow(_brandTag, 1); Grid.SetColumnSpan(_brandTag, 2); brand.Children.Add(_brandTag);
+                    var edge = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(1, 0) };
+                    foreach (var gs in FilamentLabel.Colors) edge.GradientStops.Add(new GradientStop(gs.Key, gs.Value));
+                    side.Children.Add(new Border { Child = brand, CornerRadius = new CornerRadius(10), Padding = new Thickness(10, 8, 10, 8), Margin = new Thickness(0, 0, 0, 8),
+                                                   BorderBrush = edge, BorderThickness = new Thickness(2),
+                                                   Background = new SolidColorBrush(Color.FromRgb(0x1A, 0x1F, 0x25)) });
+                }
+                var fileSp = new StackPanel();
+                fileSp.Children.Add(_title); fileSp.Children.Add(_infoFile);
                 side.Children.Add(FilIcons.Frame(fileSp, "#00C8E0", "what"));
                 // à gauche, en haut de la vue 3D : dimensions (mm, cm, m) puis coût de l'impression
                 _info.Margin = new Thickness(0, 0, 0, 6);
@@ -848,7 +879,15 @@ namespace Viewer3D
             if (_capture != null && CapturePhoto != null) { _useAi.IsChecked = false; TestPhoto(); }
             else if (_capture != null && CapturePaint) { _useAi.IsChecked = false; TogglePaint(); }
             else if (_capture != null && CaptureSimulated != null) { _useAi.IsChecked = false; ProposeColors(); }
+            else if (_capture != null && CaptureWithColors && Environment.GetEnvironmentVariable("MRDUSS_TEST_DEGRADES") != null)
+            {
+                // test : --propose avec MRDUSS_TEST_DEGRADES="2,3,4" → fenêtre des bobines capturée, puis dégradés
+                _useAi.IsChecked = false;
+                try { _gradSizes = Environment.GetEnvironmentVariable("MRDUSS_TEST_DEGRADES").Split(',').Select(x => int.Parse(x.Trim())).ToList(); } catch { }
+                AddGradientSchemes(true);
+            }
             else if (_capture != null && CaptureWithColors) { _useAi.IsChecked = false; if (CaptureOrigin) AddOriginSchemes(); else ProposeColors(); }
+            else if (_capture != null && DemoDir != null) { _useAi.IsChecked = false; Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(StartDemo)); }
             else if (_capture != null)
                 Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(SaveCaptureAndClose));
         }
@@ -1722,9 +1761,9 @@ namespace Viewer3D
                 "Avec « Mélanges Full Spectrum », Mr Duss montre le mélange de bobines de chaque couleur et Orca les recrée.",
                 delegate { AddOriginSchemes(); });
             _btnGradient = Btn("Dégradés Full Spectrum",
-                "Propose des dégradés de bas en haut entre deux bobines de la machine (100 %, 85/15, 70/30… 100 %).\n" +
+                "Propose des dégradés entre les bobines que tu choisis : 2, 3, 4 bobines ou plus (100 %, 85/15, 70/30… 100 %).\n" +
                 "Nombre de paliers = « Couleurs max par proposition ». Nécessite une machine et les mélanges Full Spectrum.",
-                delegate { WithSpoolsOfTheMoment(AddGradientSchemes); });
+                delegate { WithSpoolsOfTheMoment(() => AddGradientSchemes(true)); });
             var btnRange = Btn("Gamme Full Spectrum…",
                 "Toutes les teintes que tes bobines donnent ensemble en Full Spectrum (1, 2, 3, 4 bobines ou plus), rangées par familles,\n" +
                 "avec ma sélection, ce qui est impossible et la bobine à ajouter. Essaie aussi d'autres bobines sans rien changer.\n" +
@@ -2589,17 +2628,108 @@ namespace Viewer3D
                           : ""));
         }
 
-        void AddGradientSchemes()
+        // dégradés : bobines choisies par machine, et nombre de bobines par dégradé (2, 3, 4… toutes) — v2.32
+        static readonly Dictionary<string, List<int>> _gradPick = new Dictionary<string, List<int>>();
+        static List<int> _gradSizes = new List<int> { 2, 3, 4 };
+        static bool _gradAll;
+
+        void AddGradientSchemes() { AddGradientSchemes(false); }
+
+        void AddGradientSchemes(bool ask)
         {
             var m = CurrentMachine;
-            if (m == null || !Mixing) return;
+            if (m == null || !Mixing) { _colorStatus.Text = "Dégradés Full Spectrum : choisis une machine et coche « Mélanges Full Spectrum »."; return; }
+            var usable = Enumerable.Range(0, m.Spools.Count).Where(i => m.CanUse(i)).ToList();
+            if (ask && !AskGradientSpools(m, usable)) return;
+            List<int> prev; _gradPick.TryGetValue(m.Name ?? "", out prev);
+            var chosen = (prev ?? usable).Where(i => usable.Contains(i)).ToList();
+            if (chosen.Count < 2) chosen = usable;
+            var sizes = _gradSizes.ToList();
+            if (_gradAll) sizes.Add(chosen.Count);
             int steps = (int)_maxColors.SelectedItem;
             AddLocalSchemes("Calcul des dégradés Full Spectrum…",
-                seg => FullSpectrum.Gradients(seg, m, steps, 30),
+                seg => FullSpectrum.Gradients(seg, m, steps, 30, chosen, sizes),
                 list => list.Count == 0 ? "Il faut au moins deux bobines de couleurs différentes pour un dégradé."
                     : list.Count + " dégradés différents entre tes bobines : à plat, en vagues, en zigzag, en spirale, en biais, tout autour, ombré… (" +
                       steps + " paliers maximum, réglage « Couleurs max »). " +
                       "Clique sur un dégradé pour l'afficher, puis « Envoyer au slicer » : Orca crée les mélanges (Color Mixing Match).");
+        }
+
+        /// <summary>Petite fenêtre : quelles bobines mélanger, et combien de bobines dans chaque dégradé.</summary>
+        bool AskGradientSpools(Machine m, List<int> usable)
+        {
+            List<int> prev; _gradPick.TryGetValue(m.Name ?? "", out prev);
+            var w = new Window { Title = "Mr Duss — dégradés Full Spectrum", Owner = this, SizeToContent = SizeToContent.WidthAndHeight, ResizeMode = ResizeMode.NoResize,
+                                 WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false };
+            var sp = new StackPanel { Margin = new Thickness(16), MaxWidth = 540 };
+            sp.Children.Add(new TextBlock { Text = "Bobines à mélanger dans les dégradés (coche celles que tu veux) :", FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+            var wp = new WrapPanel { Margin = new Thickness(0, 6, 0, 12) };
+            var boxes = new List<Tuple<int, CheckBox>>();
+            for (int i = 0; i < m.Spools.Count; i++)
+            {
+                var s = m.Spools[i]; bool can = usable.Contains(i);
+                var row = new StackPanel { Orientation = Orientation.Horizontal };
+                row.Children.Add(new Border { Width = 15, Height = 15, CornerRadius = new CornerRadius(8), Margin = new Thickness(0, 0, 5, 0), BorderBrush = Brushes.Gray, BorderThickness = new Thickness(1),
+                                              Background = new SolidColorBrush(Color.FromRgb((byte)(s.Rgb >> 16), (byte)(s.Rgb >> 8), (byte)s.Rgb)) });
+                row.Children.Add(new TextBlock { Text = (i + 1) + ". " + s.Name + (can ? "" : " (hors service)") });
+                var cb = new CheckBox { Content = row, IsEnabled = can, IsChecked = can && (prev == null || prev.Contains(i)), Margin = new Thickness(0, 3, 16, 3), VerticalContentAlignment = VerticalAlignment.Center };
+                wp.Children.Add(cb);
+                if (can) boxes.Add(Tuple.Create(i, cb));
+            }
+            sp.Children.Add(wp);
+            sp.Children.Add(new TextBlock { Text = "Nombre de bobines dans chaque dégradé :", FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+            var wp2 = new WrapPanel { Margin = new Thickness(0, 6, 0, 6) };
+            var sizeBoxes = new List<Tuple<int, CheckBox>>();
+            for (int z = 2; z <= Math.Max(4, usable.Count) && z <= 8; z++)
+            {
+                var cb = new CheckBox { Content = z.ToString(), IsChecked = _gradSizes.Contains(z), Margin = new Thickness(0, 3, 16, 3) };
+                wp2.Children.Add(cb); sizeBoxes.Add(Tuple.Create(z, cb));
+            }
+            var all = new CheckBox { Content = "toutes les bobines cochées ensemble", IsChecked = _gradAll, Margin = new Thickness(0, 3, 0, 3) };
+            wp2.Children.Add(all);
+            sp.Children.Add(wp2);
+            sp.Children.Add(new TextBlock { Text = "Avec une seule bobine, pas de dégradé : c'est une couleur unie (bouton « Couleur unique »). " +
+                                                   "Chaque palier du dégradé est un mélange Full Spectrum (100 %, 85/15, 70/30…) ; « Couleurs max » règle le nombre de paliers.",
+                                            Foreground = Brushes.Gray, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 10) });
+            var warn = new TextBlock { Foreground = Brushes.IndianRed, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8), Visibility = Visibility.Collapsed };
+            sp.Children.Add(warn);
+            var btns = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
+            var ok = new Button { Content = "Proposer", IsDefault = true, MinWidth = 90, Margin = new Thickness(0, 0, 8, 0), Padding = new Thickness(8, 3, 8, 3) };
+            var no = new Button { Content = "Annuler", IsCancel = true, MinWidth = 80, Padding = new Thickness(8, 3, 8, 3) };
+            ok.Click += delegate
+            {
+                if (boxes.Count(b => b.Item2.IsChecked == true) < 2) { warn.Text = "Coche au moins deux bobines pour faire un dégradé."; warn.Visibility = Visibility.Visible; return; }
+                if (all.IsChecked != true && sizeBoxes.All(b => b.Item2.IsChecked != true)) { warn.Text = "Coche au moins un nombre de bobines par dégradé."; warn.Visibility = Visibility.Visible; return; }
+                w.DialogResult = true;
+            };
+            btns.Children.Add(ok); btns.Children.Add(no); sp.Children.Add(btns);
+            w.Content = sp;
+            Lang.Now(w);
+            if (_capture != null)
+            {
+                // test : fenêtre hors de l'écran, capturée puis validée telle quelle
+                w.WindowStartupLocation = WindowStartupLocation.Manual; w.Left = -20000; w.Top = -20000; w.ShowActivated = false;
+                w.Loaded += delegate
+                {
+                    try
+                    {
+                        w.UpdateLayout();
+                        var dv = new DrawingVisual();
+                        using (var dc = dv.RenderOpen()) dc.DrawRectangle(Brushes.White, null, new Rect(0, 0, sp.ActualWidth + 32, sp.ActualHeight + 32));
+                        var rtb = new RenderTargetBitmap((int)sp.ActualWidth + 32, (int)sp.ActualHeight + 32, 96, 96, PixelFormats.Pbgra32);
+                        rtb.Render(dv); rtb.Render((Visual)w.Content);
+                        var enc = new PngBitmapEncoder(); enc.Frames.Add(BitmapFrame.Create(rtb));
+                        using (var fs = File.Create(Path.ChangeExtension(_capture, ".degrades.png"))) enc.Save(fs);
+                    }
+                    catch { }
+                    w.DialogResult = true;
+                };
+            }
+            if (w.ShowDialog() != true) return false;
+            _gradPick[m.Name ?? ""] = boxes.Where(b => b.Item2.IsChecked == true).Select(b => b.Item1).ToList();
+            _gradSizes = sizeBoxes.Where(b => b.Item2.IsChecked == true).Select(b => b.Item1).ToList();
+            _gradAll = all.IsChecked == true;
+            return true;
         }
 
         /// <summary>Couleurs uniques : une bobine pure par zone, voisines différentes.</summary>
@@ -6985,6 +7115,198 @@ namespace Viewer3D
             using (var fs = File.Create(path)) enc.Save(fs);
         }
 
+        // ------------------------------------------------------------------ démo filmée (v2.31)
+        // MrDuss.exe --capture x.png modèle.3mf --demo <dossier>   (ffmpeg : variable MRDUSS_FFMPEG)
+        // Mr Duss se pilote seul, hors de l'écran, et filme chaque image (1920×1080, 25 im/s) dans <dossier>\demo-images.mp4.
+        // <dossier>\durees.txt : « scène secondes » par ligne (longueur de la voix de chaque scène).
+        public static string DemoDir;
+        ComboBox _langBoxRef;
+        FilamentLabel _brandTag;
+        sealed class DemoStep { public string Id; public Action Act; public Func<FrameworkElement> Target; public bool Click = true; public Action<int, int> OnFrame; }
+        List<DemoStep> _demoSteps; Dictionary<string, double> _demoDur;
+        System.Diagnostics.Process _demoFf; Stream _demoIn; byte[] _demoBuf;
+        int _demoFrame, _dsIdx = -1, _dsFrame, _dsTotal, _dsIdle, _dsClickFrame = -1000, _demoLang0;
+        bool _dsWaiting, _dsClicked; DemoStep _ds; FrameworkElement _dsTarget;
+        Point _demoCursor = new Point(1700, 980), _dsFrom, _dsTo;
+        ColorScheme _demoPick; DateTime _demoStart;
+        readonly List<string> _demoLog = new List<string>();
+
+        void StartDemo()
+        {
+            try
+            {
+                var root = (FrameworkElement)Content;
+                Width = 1600; Height = 960; root.Width = 1536; root.Height = 864; root.HorizontalAlignment = HorizontalAlignment.Left; root.VerticalAlignment = VerticalAlignment.Top;   // 1536×864 à 120 ppp = 1920×1080
+                UpdateLayout();
+                SetView(-30, 55); _dist *= 1.45; UpdateCamera();
+                _demoDur = new Dictionary<string, double>();
+                var df = Path.Combine(DemoDir, "durees.txt");
+                if (File.Exists(df))
+                    foreach (var l in File.ReadAllLines(df))
+                    {
+                        var p = l.Trim().Split(' ');
+                        double d;
+                        if (p.Length == 2 && double.TryParse(p[1], NumberStyles.Float, CultureInfo.InvariantCulture, out d)) _demoDur[p[0]] = d;
+                    }
+                _demoLang0 = Lang.Current;
+                _demoSteps = new List<DemoStep>
+                {
+                    new DemoStep { Id = "intro", Target = () => _title, Click = false },
+                    new DemoStep { Id = "origine", Act = AddOriginSchemes, Target = () => _btnOrigin },
+                    new DemoStep { Id = "proposer", Act = ProposeColors, Target = () => _btnPropose },
+                    new DemoStep { Id = "choisir", Act = () => { if (_demoPick != null) ApplyScheme(_demoPick, false); },
+                                   Target = () => { _demoPick = _schemes.Where(s => s != _currentSource).Skip(1).FirstOrDefault() ?? _schemes.FirstOrDefault(s => s != _currentSource);
+                                                    Border b; return _demoPick != null && _cards.TryGetValue(_demoPick, out b) ? (FrameworkElement)b : _btnPropose; } },
+                    new DemoStep { Id = "degrades", Act = AddGradientSchemes, Target = () => _btnGradient },
+                    new DemoStep { Id = "degrade2", Act = () => { if (_demoPick != null) ApplyScheme(_demoPick, false); },
+                                   Target = () => { _demoPick = _schemes.LastOrDefault(s => s != _currentSource);
+                                                    Border b; return _demoPick != null && _cards.TryGetValue(_demoPick, out b) ? (FrameworkElement)b : _btnGradient; } },
+                    new DemoStep { Id = "bobines", Target = () => _spoolStrip, Click = false },
+                    new DemoStep { Id = "langues", Target = () => _langBoxRef,
+                                   Act = () => { _langBoxRef.SelectedIndex = 1; },
+                                   OnFrame = (f, n) => { if (f == n * 2 / 5) _langBoxRef.SelectedIndex = 3; if (f == n * 3 / 4) _langBoxRef.SelectedIndex = 0; } },
+                    new DemoStep { Id = "envoyer", Target = () => _btnSend },
+                };
+                var ff = Environment.GetEnvironmentVariable("MRDUSS_FFMPEG");
+                var psi = new System.Diagnostics.ProcessStartInfo(ff,
+                    "-hide_banner -loglevel error -y -f rawvideo -pix_fmt bgra -s 1920x1080 -framerate 12.5 -i - -r 25 -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p \"" +
+                    Path.Combine(DemoDir, "demo-images.mp4") + "\"")
+                { UseShellExecute = false, RedirectStandardInput = true, CreateNoWindow = true };
+                _demoFf = System.Diagnostics.Process.Start(psi);
+                _demoIn = _demoFf.StandardInput.BaseStream;
+                _demoBuf = new byte[1920 * 1080 * 4];
+                _demoStart = DateTime.Now;
+                var t = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(30) };
+                t.Tick += delegate { if (!DemoTick()) { t.Stop(); EndDemo(); } };
+                t.Start();
+            }
+            catch (Exception ex) { _demoLog.Add("erreur démarrage : " + ex.Message); EndDemo(); }
+        }
+
+        Point DemoCenter(FrameworkElement t, out Rect r)
+        {
+            r = Rect.Empty;
+            var root = (FrameworkElement)Content;
+            try
+            {
+                if (t == null || !t.IsVisible) return _demoCursor;
+                r = t.TransformToAncestor(root).TransformBounds(new Rect(0, 0, t.ActualWidth, t.ActualHeight));
+                return new Point(r.X + Math.Min(r.Width / 2, 60), r.Y + r.Height / 2);
+            }
+            catch { return _demoCursor; }
+        }
+
+        /// <summary>Une image de la démo ; false = fini.</summary>
+        bool DemoTick()
+        {
+            if ((DateTime.Now - _demoStart).TotalMinutes > 75) { _demoLog.Add("délai dépassé"); return false; }
+            Rect r;
+            if (_dsWaiting)
+            {
+                if (_applyBusy || _aiRunning || _applyingScheme) { _dsIdle = 0; return true; }
+                if (++_dsIdle < 10) return true;
+                _dsWaiting = false;
+                UpdateLayout();
+                if (_dsTarget != null) { try { _dsTarget.BringIntoView(); } catch { } UpdateLayout(); }
+                _demoCursor = _dsTo = DemoCenter(_dsTarget, out r);
+            }
+            if (_ds == null || _dsFrame >= _dsTotal)
+            {
+                _dsIdx++;
+                if (_dsIdx >= _demoSteps.Count) return false;
+                _ds = _demoSteps[_dsIdx];
+                double sec; if (!_demoDur.TryGetValue(_ds.Id, out sec)) sec = 6;
+                _dsTotal = Math.Max(15, (int)Math.Round(sec * 12.5)); _dsFrame = 0; _dsClicked = false;
+                _demoLog.Add(_ds.Id + " " + _demoFrame + " " + _dsTotal);
+                UpdateLayout();
+                try { _dsTarget = _ds.Target(); } catch { _dsTarget = null; }
+                if (_dsTarget != null) { try { _dsTarget.BringIntoView(); } catch { } UpdateLayout(); }
+                _dsFrom = _demoCursor; _dsTo = DemoCenter(_dsTarget, out r);
+            }
+            if (_ds.OnFrame != null) { try { _ds.OnFrame(_dsFrame, _dsTotal); } catch { } }
+            double k = Math.Min(1.0, _dsFrame / 9.0); k = k * k * (3 - 2 * k);
+            if (!_dsWaiting) _demoCursor = new Point(_dsFrom.X + (_dsTo.X - _dsFrom.X) * k, _dsFrom.Y + (_dsTo.Y - _dsFrom.Y) * k);
+            bool clickNow = _ds.Click && !_dsClicked && _dsFrame == 10;
+            if (clickNow) _dsClickFrame = _demoFrame;
+            if (!_ds.Click && _dsFrame == 10) _dsClickFrame = _demoFrame - 1000;   // pas de clic : seulement le cadre
+            _yaw += 0.3; UpdateCamera();
+            WriteDemoFrame(_ds.Click ? _demoFrame - _dsClickFrame : _dsFrame - 10);
+            _dsFrame++;
+            if (clickNow)
+            {
+                _dsClicked = true;
+                if (_ds.Act != null)
+                {
+                    try { _ds.Act(); } catch (Exception ex) { _demoLog.Add(_ds.Id + " : " + ex.Message); }
+                    _dsWaiting = true; _dsIdle = 0;
+                }
+            }
+            return true;
+        }
+
+        void WriteDemoFrame(int sinceClick)
+        {
+            var root = (FrameworkElement)Content;
+            root.UpdateLayout();
+            Rect tr; DemoCenter(_dsTarget, out tr);
+            var rtb = new RenderTargetBitmap(1920, 1080, 120, 120, PixelFormats.Pbgra32);
+            var bg = new DrawingVisual();
+            using (var dc = bg.RenderOpen()) dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(0x1E, 0x22, 0x27)), null, new Rect(0, 0, 1536, 864));
+            rtb.Render(bg);
+            rtb.Render(root);
+            var dv = new DrawingVisual();
+            using (var dc = dv.RenderOpen())
+            {
+                var gold = Color.FromRgb(0xFF, 0xD1, 0x66);
+                if (!tr.IsEmpty && sinceClick >= 0 && sinceClick < 38)
+                {
+                    byte a = (byte)(sinceClick < 30 ? 230 : 230 * (38 - sinceClick) / 8);
+                    var rr = tr; rr.Inflate(5, 5);
+                    dc.DrawRoundedRectangle(null, new Pen(new SolidColorBrush(Color.FromArgb(a, gold.R, gold.G, gold.B)), 3), rr, 7, 7);
+                }
+                if (_ds != null && _ds.Click && sinceClick >= 0 && sinceClick < 9)
+                {
+                    double q = sinceClick / 8.0;
+                    dc.DrawEllipse(new SolidColorBrush(Color.FromArgb((byte)(90 * (1 - q)), gold.R, gold.G, gold.B)),
+                                   new Pen(new SolidColorBrush(Color.FromArgb((byte)(255 * (1 - q)), gold.R, gold.G, gold.B)), 3),
+                                   _demoCursor, 6 + 26 * q, 6 + 26 * q);
+                }
+                // curseur (flèche blanche bordée de noir)
+                var c = _demoCursor; double s = 1.35;
+                var g = new StreamGeometry();
+                using (var gc = g.Open())
+                {
+                    gc.BeginFigure(new Point(c.X, c.Y), true, true);
+                    gc.PolyLineTo(new[] { new Point(c.X, c.Y + 17 * s), new Point(c.X + 4.5 * s, c.Y + 13 * s), new Point(c.X + 7.5 * s, c.Y + 20 * s),
+                                          new Point(c.X + 10 * s, c.Y + 19 * s), new Point(c.X + 7 * s, c.Y + 12.5 * s), new Point(c.X + 12.5 * s, c.Y + 12.5 * s) }, true, true);
+                }
+                dc.DrawGeometry(Brushes.White, new Pen(Brushes.Black, 1.3), g);
+            }
+            rtb.Render(dv);
+            rtb.CopyPixels(_demoBuf, 1920 * 4, 0);
+            _demoIn.Write(_demoBuf, 0, _demoBuf.Length);
+            if (_demoFrame % 50 == 0)
+            {
+                try
+                {
+                    var enc = new JpegBitmapEncoder { QualityLevel = 85 }; enc.Frames.Add(BitmapFrame.Create(rtb));
+                    using (var fs = File.Create(Path.Combine(DemoDir, string.Format("verif-{0:D4}.jpg", _demoFrame)))) enc.Save(fs);
+                }
+                catch { }
+            }
+            _demoFrame++;
+        }
+
+        void EndDemo()
+        {
+            try { if (_demoIn != null) _demoIn.Close(); } catch { }
+            try { if (_demoFf != null) _demoFf.WaitForExit(180000); } catch { }
+            try { if (_langBoxRef != null) _langBoxRef.SelectedIndex = _demoLang0; } catch { }
+            _demoLog.Add("fin " + _demoFrame);
+            try { File.WriteAllLines(Path.Combine(DemoDir, "demo-log.txt"), _demoLog); } catch { }
+            Close();
+        }
+
         // ------------------------------------------------------------------ calque photo
         public static string CapturePhoto;          // test : --calque <photo> <yaw> <pitch> <zoom> <droite> <haut> [couleurs]
         public static double[] CapturePhotoView;
@@ -7279,6 +7601,74 @@ namespace Viewer3D
                            (info.OutsidePhoto > 0.15 ? "\n! Une partie du modèle dépasse de la photo : recentre-le ou dézoome, puis applique à nouveau." : "") +
                            "\nCurseur « Photo » : comparer. Retouche au pinceau si besoin, puis « Enregistrer… » (3MF avec les couleurs) ou « Envoyer au slicer ».";
                 });
+        }
+    }
+
+    /// <summary>Texte « écrit au filament » : couleurs de bobines, lignes de couches, reflet du fil (v2.31). Traduit selon la langue choisie.</summary>
+    public sealed class FilamentLabel : FrameworkElement
+    {
+        public static readonly KeyValuePair<Color, double>[] Colors =
+        {
+            new KeyValuePair<Color, double>(Color.FromRgb(0xFF, 0x5A, 0x5F), 0.0),
+            new KeyValuePair<Color, double>(Color.FromRgb(0xFF, 0xA6, 0x3D), 0.2),
+            new KeyValuePair<Color, double>(Color.FromRgb(0xFF, 0xE0, 0x66), 0.4),
+            new KeyValuePair<Color, double>(Color.FromRgb(0x5C, 0xD6, 0x7A), 0.6),
+            new KeyValuePair<Color, double>(Color.FromRgb(0x4F, 0xC3, 0xF7), 0.8),
+            new KeyValuePair<Color, double>(Color.FromRgb(0xB3, 0x88, 0xFF), 1.0),
+        };
+        readonly string _fr; readonly double _size; Geometry _geo; int _lang = -1; double _scale = 1;
+        public FilamentLabel(string fr, double size) { _fr = fr; _size = size; }
+        public void Refresh() { _lang = -1; InvalidateMeasure(); InvalidateVisual(); }
+
+        Geometry Geo()
+        {
+            if (_geo != null && _lang == Lang.Current) return _geo;
+            _lang = Lang.Current;
+            string s = _fr;
+            if (Lang.Current != 0) { try { s = Lang.Tr(_fr, false) ?? _fr; } catch { } }
+            var ft = new FormattedText(s, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight,
+                new Typeface(new FontFamily("Segoe Script, Microsoft YaHei UI, Segoe UI"), FontStyles.Normal, FontWeights.Bold, FontStretches.Normal), _size, Brushes.White);
+            _geo = ft.BuildGeometry(new Point(2, 1));
+            _geo.Freeze();
+            return _geo;
+        }
+
+        protected override Size MeasureOverride(Size available)
+        {
+            var b = Geo().Bounds;
+            if (b.IsEmpty) return new Size(0, 0);
+            double w = b.Right + 4, h = b.Bottom + 4;
+            _scale = (!double.IsInfinity(available.Width) && available.Width > 10 && available.Width < w) ? available.Width / w : 1;   // trop long : réduit pour tenir
+            return new Size(w * _scale, h * _scale);
+        }
+
+        protected override void OnRender(DrawingContext dc)
+        {
+            var g = Geo(); var b = g.Bounds;
+            if (b.IsEmpty) return;
+            dc.PushTransform(new ScaleTransform(_scale, _scale));
+            // ombre portée
+            dc.PushTransform(new TranslateTransform(1.2, 1.8));
+            dc.DrawGeometry(new SolidColorBrush(Color.FromArgb(130, 0, 0, 0)), null, g);
+            dc.Pop();
+            // le fil : dégradé des bobines, bord plus sombre
+            var fill = new LinearGradientBrush { StartPoint = new Point(b.Left, 0), EndPoint = new Point(b.Right, 0), MappingMode = BrushMappingMode.Absolute };
+            foreach (var c in Colors) fill.GradientStops.Add(new GradientStop(c.Key, c.Value));
+            dc.DrawGeometry(fill, new Pen(new SolidColorBrush(Color.FromArgb(160, 0x12, 0x12, 0x12)), _size > 20 ? 1.1 : 0.7) { LineJoin = PenLineJoin.Round }, g);
+            // lignes de couches, comme une pièce imprimée
+            dc.PushClip(g);
+            var layer = new Pen(new SolidColorBrush(Color.FromArgb(55, 0, 0, 0)), 0.6);
+            double step = _size > 20 ? 2.4 : 1.8;
+            for (double y = b.Top + step; y < b.Bottom; y += step) dc.DrawLine(layer, new Point(b.Left, y), new Point(b.Right, y));
+            // reflet du fil en haut, plus sombre en bas
+            var gloss = new LinearGradientBrush { StartPoint = new Point(0, b.Top), EndPoint = new Point(0, b.Bottom), MappingMode = BrushMappingMode.Absolute };
+            gloss.GradientStops.Add(new GradientStop(Color.FromArgb(150, 255, 255, 255), 0));
+            gloss.GradientStops.Add(new GradientStop(Color.FromArgb(45, 255, 255, 255), 0.42));
+            gloss.GradientStops.Add(new GradientStop(Color.FromArgb(0, 255, 255, 255), 0.55));
+            gloss.GradientStops.Add(new GradientStop(Color.FromArgb(60, 0, 0, 0), 1));
+            dc.DrawRectangle(gloss, null, b);
+            dc.Pop();
+            dc.Pop();
         }
     }
 }
