@@ -8,6 +8,7 @@ Rien n'est publié (GitHub, forums, réseaux) sans l'accord de Nicolas Dussaugey
 
 - **« Peinture 3D couleur » propose de nouveau de peindre l'objet** : quand un objet 3D est ouvert, le bouton ouvre un petit menu. En premier, « Peindre l'objet 3D au pinceau, avec les couleurs Full Spectrum » : le pinceau s'ouvre tout de suite, avec les couleurs de tes bobines et leurs mélanges Full Spectrum, et l'autocollant à poignées façon Inkscape. En second, « Faire une plaque peinte à partir d'une photo… » (l'ancienne fenêtre de choix de photo). Sans objet ouvert, le bouton va directement à la photo. Traduit en anglais, espagnol et chinois.
 - Démo filmée : la vue 3D est plus éloignée (on voit l'objet entier), et la fin n'est plus coupée.
+- **Lien de téléchargement** : https://github.com/ndussaugey-afk/MrDuss/releases/latest — MrDuss-Windows.zip (0,6 Mo), installation par double-clic sur « 1 - Installer Mr Duss », sans droits administrateur ; empreinte SHA-256 publiée. Lien ajouté en haut de la notice FR / EN / 中文 et dans la description YouTube.
 - Notice FR / EN / 中文 : la nouvelle vidéo de démo du logiciel, la case Mr Duss et les dégradés avec les bobines choisies.
 
 ## v2.32 — 17/12/2026

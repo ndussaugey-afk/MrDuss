@@ -6,6 +6,8 @@ Déposé par **Nicolas Dussaugey**. Contact : mrduss.virtuel@gmail.com
 
 🌍 **[English](README.en.md)** · **[中文](README.zh.md)**
 
+⬇️ **[Télécharger et installer Mr Duss pour Windows](https://github.com/ndussaugey-afk/MrDuss/releases/latest)** — gratuit, 0,6 Mo : extraire le zip, puis double-clic sur « 1 - Installer Mr Duss ». Pas besoin d'être administrateur.
+
 🎬 **[La démo du logiciel en vidéo](Mr%20Duss%20-%20demo%20du%20logiciel.mp4)** (sous-titres FR, EN, ES, 中文) · 🎞️ **[La vidéo de présentation](Mr%20Duss%20-%20demo%20video.mp4)** ([sur YouTube](https://youtu.be/ACCBCzna3cI)) · 📖 **[La BD](demo/Mr%20Duss%20-%20BD%20le%20secret%20du%20multicolore.png)** · ▶️ **[La démo animée](Mr%20Duss%20-%20demo%20(double-clic).html)** · 🌍 **[Résumés FR / EN / 中文](RESUMES.md)** · 🎨 **[La présentation en une page](Mr%20Duss%20-%20presentation.html)** · 👉 **[Voir la démo : du modèle 3D au Full Spectrum dans le slicer](DEMO.md)**
 
 ## ⭐ Le plus important : toute la gamme Full Spectrum dans le slicer

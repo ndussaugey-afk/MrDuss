@@ -6,6 +6,8 @@
 
 🌍 **[Français](README.md)** · **[English](README.en.md)**
 
+⬇️ **[下载并安装 Mr Duss（Windows）](https://github.com/ndussaugey-afk/MrDuss/releases/latest)** — 免费，0.6 MB：解压 zip，然后双击「1 - Installer Mr Duss」。无需管理员权限。
+
 🎬 **[软件演示视频](Mr%20Duss%20-%20demo%20du%20logiciel.mp4)**（字幕：英文、法文、西班牙文、中文）· 🎞️ **[介绍视频](Mr%20Duss%20-%20demo%20video.mp4)**（[YouTube](https://youtu.be/ACCBCzna3cI)）· 📖 **[漫画](demo/Mr%20Duss%20-%20BD%20le%20secret%20du%20multicolore.png)** · ▶️ **[动画演示](Mr%20Duss%20-%20demo%20(double-clic).html)** · 🌍 **[简介 FR / EN / 中文](RESUMES.md)** · 🎨 **[一页介绍](Mr%20Duss%20-%20presentation.html)** · 👉 **[演示：从 3D 模型到切片软件中的 Full Spectrum](DEMO.zh.md)**
 
 ## ⭐ 最重要：把完整的 Full Spectrum 色域导入切片软件
