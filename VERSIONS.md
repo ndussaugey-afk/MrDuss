@@ -4,6 +4,13 @@ Chaque modification du programme reçoit un numéro de version ici. Une copie de
 `I:\Monsieur Duss développement programme 2026 décembre\6 - Versions\`.
 Rien n'est publié (GitHub, forums, réseaux) sans l'accord de Nicolas Dussaugey.
 
+## v2.34 — 18/12/2026
+
+- **Correction importante : Mr Duss v2.33 ne s'ouvrait plus.** Il se fermait tout seul au démarrage, que ce soit par le menu Démarrer ou par le clic droit sur un fichier .stl, .3mf ou une photo. La cause : le bouton « Peinture 3D couleur » de la v2.33 était créé sans action, et ça faisait planter la fenêtre. Corrigé, et vérifié en ouvrant un .stl, un .3mf, une photo et Mr Duss sans fichier.
+- Le fichier à télécharger (MrDuss-Windows.zip, page « Releases » de GitHub) est remplacé par la v2.34.
+- **Pour que ça ne se reproduise pas** : Compiler.ps1 lance maintenant Mr Duss après chaque compilation (fenêtre complète sur un petit cube, avec une image en sortie). Si Mr Duss ne s'ouvre pas, la compilation échoue : rien ne peut être installé ni publié. Vérifié : avec le bug de la v2.33, la compilation s'arrête sur « Mr Duss se ferme au démarrage » ; sans le bug, elle passe.
+- Un bouton créé sans action ne peut plus faire planter Mr Duss.
+
 ## v2.33 — 17/12/2026
 
 - **« Peinture 3D couleur » propose de nouveau de peindre l'objet** : quand un objet 3D est ouvert, le bouton ouvre un petit menu. En premier, « Peindre l'objet 3D au pinceau, avec les couleurs Full Spectrum » : le pinceau s'ouvre tout de suite, avec les couleurs de tes bobines et leurs mélanges Full Spectrum, et l'autocollant à poignées façon Inkscape. En second, « Faire une plaque peinte à partir d'une photo… » (l'ancienne fenêtre de choix de photo). Sans objet ouvert, le bouton va directement à la photo. Traduit en anglais, espagnol et chinois.

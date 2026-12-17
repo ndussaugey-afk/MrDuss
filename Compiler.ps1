@@ -64,4 +64,20 @@ $logoRes = @(); if (Test-Path "$src\logo-mrduss.png") { $logoRes = @("/resource:
     "$src\MeshModel.cs" "$src\SoftRenderer.cs" "$src\Segmenter.cs" "$src\PhotoProjection.cs" "$src\Decal.cs" "$src\Plate.cs" "$src\Icons.cs" "$src\PlateWindow.cs" "$src\MeshCut.cs" "$src\CutWindow.cs" "$src\SvgImage.cs" "$src\BodyParts.cs" "$src\ColorAdvisor.cs" "$src\WebImages.cs" "$src\ColorExport.cs" "$src\ColorStl.cs" "$src\ColorTest.cs" "$src\Machines.cs" "$src\FsRange.cs" "$src\FsRangeWindow.cs" "$src\ImageRetouch.cs" "$src\Slicers.cs" "$src\Estimate.cs" "$src\PrinterPresets.cs" "$src\KeyDialog.cs" "$src\SpoolDialog.cs" "$src\StockWindow.cs" "$src\OtherMachines.cs" "$src\Lang.cs" "$src\ViewerApp.cs"
 if ($LASTEXITCODE -ne 0) { throw 'Échec de compilation (MrDuss.exe)' }
 
+# ---------------------------------------------------------------- test de démarrage (v2.34)
+# La v2.33 compilait mais se fermait au démarrage. On ouvre donc la vraie fenêtre de Mr Duss
+# sur un petit cube et on en fait une image : sans image, la compilation échoue (rien à installer ni à publier).
+Write-Host 'Test de démarrage de Mr Duss...'
+$t = Join-Path $env:TEMP ('MrDuss-test-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
+New-Item -ItemType Directory -Force -Path $t | Out-Null
+$v = @('0 0 0', '20 0 0', '20 20 0', '0 20 0', '0 0 20', '20 0 20', '20 20 20', '0 20 20')
+$f = @(@(0,2,1), @(0,3,2), @(4,5,6), @(4,6,7), @(0,1,5), @(0,5,4), @(1,2,6), @(1,6,5), @(2,3,7), @(2,7,6), @(3,0,4), @(3,4,7))
+$stl = "solid cube`n" + (($f | ForEach-Object { "facet normal 0 0 0`n outer loop`n  vertex " + $v[$_[0]] + "`n  vertex " + $v[$_[1]] + "`n  vertex " + $v[$_[2]] + "`n endloop`nendfacet" }) -join "`n") + "`nendsolid cube`n"
+[IO.File]::WriteAllText("$t\cube.stl", $stl)
+$p = Start-Process "$bin\MrDuss.exe" -ArgumentList ('--capture "' + "$t\capture.png" + '" "' + "$t\cube.stl" + '"') -PassThru
+if (-not $p.WaitForExit(120000)) { Stop-Process -Id $p.Id -Force; throw 'Test de démarrage : Mr Duss ne répond pas (rien n''est publié).' }
+if (-not (Test-Path "$t\capture.png")) { throw ('Test de démarrage : Mr Duss se ferme au démarrage (code ' + $p.ExitCode + '). Voir %TEMP%\MrDuss\plantage.txt. Rien n''est publié.') }
+Remove-Item $t -Recurse -Force
+Write-Host 'Test de démarrage : OK (la fenêtre de Mr Duss s''ouvre).'
+
 Write-Host "OK -> $bin"
