@@ -1,0 +1,192 @@
+1
+00:00:00,150 --> 00:00:02,602
+Bonjour ! Moi, c'est Monsieur Duss.
+
+2
+00:00:02,622 --> 00:00:09,990
+Je vais vous montrer comment imprimer des
+dizaines de couleurs avec seulement quatre bobines.
+
+3
+00:00:10,390 --> 00:00:13,193
+Pas de bobine verte ? Pas grave.
+
+4
+00:00:13,213 --> 00:00:18,839
+Le Full Spectrum alterne le bleu et le
+jaune, couche par couche.
+
+5
+00:00:18,859 --> 00:00:21,397
+De près, ce sont des rayures.
+
+6
+00:00:21,417 --> 00:00:25,040
+De loin, votre œil voit du vert.
+
+7
+00:00:25,440 --> 00:00:29,369
+Première étape : vous ouvrez votre modèle
+3D, même tout gris.
+
+8
+00:00:29,389 --> 00:00:32,800
+Monsieur Duss reconnaît les zones rien qu'à
+la forme,
+
+9
+00:00:32,820 --> 00:00:36,080
+et propose plusieurs mises en couleur.
+
+10
+00:00:36,480 --> 00:00:41,093
+Deuxième étape : il lit les bobines chargées
+dans l'imprimante,
+
+11
+00:00:41,113 --> 00:00:43,079
+et il calcule les recettes.
+
+12
+00:00:43,099 --> 00:00:47,650
+Le vert sapin, c'est 60 % de bleu et 40 % de
+jaune.
+
+13
+00:00:48,050 --> 00:00:53,694
+Troisième étape : un clic, et le projet
+s'ouvre dans le slicer, déjà réglé.
+
+14
+00:00:53,714 --> 00:00:59,650
+Les bobines, les mélanges, la peinture, et
+même une palette d'essai.
+
+15
+00:01:00,050 --> 00:01:05,889
+Et voilà le résultat au découpage : les
+couches bleues et jaunes alternent.
+
+16
+00:01:05,909 --> 00:01:11,200
+14 heures d'impression, 151 grammes, et 987
+changements de filament.
+
+17
+00:01:11,220 --> 00:01:15,770
+L'imprimante n'a rien dit. Elle a des
+principes.
+
+18
+00:01:16,170 --> 00:01:18,504
+Monsieur Duss sait faire bien plus.
+
+19
+00:01:18,524 --> 00:01:22,943
+Il reconnaît presque tout : un zèbre, c'est
+rayé, avec des sabots.
+
+20
+00:01:22,963 --> 00:01:24,759
+Il propose trente dégradés.
+
+21
+00:01:24,779 --> 00:01:28,458
+Il transforme vos photos en HueForge ou en
+lithophanie,
+
+22
+00:01:28,478 --> 00:01:33,650
+et il coupe les modèles trop grands à la
+taille de votre plateau.
+
+23
+00:01:34,050 --> 00:01:40,110
+L'histoire en BD : Nico veut un sapin vert,
+mais il n'a pas de bobine verte.
+
+24
+00:01:40,130 --> 00:01:47,150
+Son mini-moi, Monsieur Duss, lui souffle le
+secret : bleu plus jaune, couche par couche.
+
+25
+00:01:47,170 --> 00:01:49,710
+Ça existe déjà ? Je ne sais pas.
+
+26
+00:01:49,730 --> 00:01:52,370
+Alors je vous l'offre !
+
+27
+00:01:52,770 --> 00:01:55,215
+Un grand merci à Radu, dit Ratdoux,
+
+28
+00:01:55,235 --> 00:01:59,088
+le créateur du Full Spectrum, que Snapmaker
+a embauché.
+
+29
+00:01:59,108 --> 00:02:03,454
+Et merci à tous ceux qui, avant lui, ont
+fait les découvertes.
+
+30
+00:02:03,474 --> 00:02:08,101
+Moi, je ne fais que compléter, pour trouver
+des choses pratiques :
+
+31
+00:02:08,121 --> 00:02:12,090
+pour moi, et pour vous, si ça vous
+intéresse.
+
+32
+00:02:12,490 --> 00:02:14,258
+Le mot de Monsieur Duss.
+
+33
+00:02:14,278 --> 00:02:19,695
+Ce sont mes idées, aidées par une
+intelligence artificielle pour le code,
+
+34
+00:02:19,715 --> 00:02:21,557
+au fil de nuits entières.
+
+35
+00:02:21,577 --> 00:02:26,324
+Tout a été testé sur mes propres machines,
+achetées de ma poche.
+
+36
+00:02:26,344 --> 00:02:28,261
+Aucun sponsor, aucune pub.
+
+37
+00:02:28,281 --> 00:02:32,060
+C'est gratuit, et ce n'est que le début.
+
+38
+00:02:32,460 --> 00:02:37,823
+Monsieur Duss est gratuit, il marche hors
+ligne, et il est open source.
+
+39
+00:02:37,843 --> 00:02:40,249
+Profitez-en, makers et makeuses.
+
+40
+00:02:40,269 --> 00:02:45,026
+Monsieur Duss : voir le monde en couleur,
+une couche à la fois.
+
+41
+00:02:45,046 --> 00:02:46,921
+Et ce n'est que le début.
+
+42
+00:02:46,941 --> 00:02:49,940
+Belles fêtes de fin d'année !
+

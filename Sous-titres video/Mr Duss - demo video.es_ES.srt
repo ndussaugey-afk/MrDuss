@@ -1,0 +1,175 @@
+1
+00:00:00,150 --> 00:00:02,390
+¡Hola! Soy Monsieur Duss.
+
+2
+00:00:02,410 --> 00:00:09,990
+Les voy a mostrar cómo imprimir decenas de
+colores con solo cuatro bobinas.
+
+3
+00:00:10,390 --> 00:00:14,025
+¿No tienen bobina verde? No pasa nada.
+
+4
+00:00:14,045 --> 00:00:21,719
+Full Spectrum alterna el azul y el amarillo,
+capa por capa. De cerca, son rayas.
+
+5
+00:00:21,739 --> 00:00:25,040
+De lejos, su ojo ve verde.
+
+6
+00:00:25,440 --> 00:00:29,085
+Primer paso: abren su modelo 3D, aunque sea
+todo gris.
+
+7
+00:00:29,105 --> 00:00:32,546
+Monsieur Duss reconoce las zonas solo por la
+forma,
+
+8
+00:00:32,566 --> 00:00:36,080
+y propone varias combinaciones de color.
+
+9
+00:00:36,480 --> 00:00:42,464
+Segundo paso: lee las bobinas cargadas en la
+impresora y calcula las recetas.
+
+10
+00:00:42,484 --> 00:00:47,650
+El verde abeto es un 60 % de azul y un 40 %
+de amarillo.
+
+11
+00:00:48,050 --> 00:00:53,691
+Tercer paso: un clic, y el proyecto se abre
+en el laminador, ya configurado.
+
+12
+00:00:53,711 --> 00:00:59,650
+Las bobinas, las mezclas, la pintura, e
+incluso una paleta de prueba.
+
+13
+00:01:00,050 --> 00:01:06,652
+Y aquí está el resultado en el laminador:
+las capas azules y amarillas se alternan.
+
+14
+00:01:06,672 --> 00:01:11,519
+14 horas de impresión, 151 gramos y 987
+cambios de filamento.
+
+15
+00:01:11,539 --> 00:01:15,770
+La impresora no se quejó. Tiene principios.
+
+16
+00:01:16,170 --> 00:01:18,645
+Monsieur Duss sabe hacer mucho más.
+
+17
+00:01:18,665 --> 00:01:22,352
+Reconoce casi todo: una cebra tiene rayas y
+pezuñas.
+
+18
+00:01:22,372 --> 00:01:24,276
+Propone treinta degradados.
+
+19
+00:01:24,296 --> 00:01:27,698
+Convierte sus fotos en HueForge o en
+litofanías,
+
+20
+00:01:27,718 --> 00:01:33,650
+y corta los modelos demasiado grandes al
+tamaño de su cama de impresión.
+
+21
+00:01:34,050 --> 00:01:40,643
+La historia en cómic: Nico quiere un abeto
+verde, pero no tiene bobina verde.
+
+22
+00:01:40,663 --> 00:01:47,771
+Su mini-yo, Monsieur Duss, le susurra el
+secreto: azul más amarillo, capa por capa.
+
+23
+00:01:47,791 --> 00:01:52,370
+¿Ya existe? No lo sé. ¡Así que se lo regalo!
+
+24
+00:01:52,770 --> 00:01:55,458
+Muchas gracias a Radu, alias Ratdoux,
+
+25
+00:01:55,478 --> 00:01:59,558
+el creador de Full Spectrum, a quien
+Snapmaker contrató.
+
+26
+00:01:59,578 --> 00:02:04,682
+Y gracias a todos los que, antes que él,
+hicieron los descubrimientos.
+
+27
+00:02:04,702 --> 00:02:08,269
+Yo solo completo, para encontrar cosas
+prácticas:
+
+28
+00:02:08,289 --> 00:02:12,090
+para mí, y para ustedes, si les interesa.
+
+29
+00:02:12,490 --> 00:02:14,641
+Unas palabras de Monsieur Duss.
+
+30
+00:02:14,661 --> 00:02:19,824
+Son mis ideas, con la ayuda de una
+inteligencia artificial para el código,
+
+31
+00:02:19,844 --> 00:02:21,435
+durante noches enteras.
+
+32
+00:02:21,455 --> 00:02:26,267
+Todo se ha probado en mis propias máquinas,
+compradas de mi bolsillo.
+
+33
+00:02:26,287 --> 00:02:28,579
+Sin patrocinador, sin publicidad.
+
+34
+00:02:28,599 --> 00:02:32,060
+Es gratis, y esto es solo el comienzo.
+
+35
+00:02:32,460 --> 00:02:38,599
+Monsieur Duss es gratuito, funciona sin
+conexión y es de código abierto.
+
+36
+00:02:38,619 --> 00:02:40,481
+¡Aprovéchenlo, makers!
+
+37
+00:02:40,501 --> 00:02:45,271
+Monsieur Duss: ver el mundo en color, una
+capa a la vez.
+
+38
+00:02:45,291 --> 00:02:49,940
+Y esto es solo el comienzo. ¡Felices
+fiestas!
+

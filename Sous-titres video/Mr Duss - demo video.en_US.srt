@@ -1,0 +1,181 @@
+1
+00:00:00,150 --> 00:00:02,390
+Hello! I'm Monsieur Duss.
+
+2
+00:00:02,410 --> 00:00:09,990
+I'm going to show you how to print dozens of
+colours with only four spools.
+
+3
+00:00:10,390 --> 00:00:13,022
+No green spool? No problem.
+
+4
+00:00:13,042 --> 00:00:18,621
+Full Spectrum alternates blue and yellow,
+layer by layer.
+
+5
+00:00:18,641 --> 00:00:21,175
+Up close, they're stripes.
+
+6
+00:00:21,195 --> 00:00:25,040
+From afar, your eye sees green.
+
+7
+00:00:25,440 --> 00:00:29,143
+Step one: you open your 3D model, even if
+it's all grey.
+
+8
+00:00:29,163 --> 00:00:32,866
+Monsieur Duss recognises the areas from the
+shape alone,
+
+9
+00:00:32,886 --> 00:00:36,080
+and suggests several colour schemes.
+
+10
+00:00:36,480 --> 00:00:42,452
+Step two: it reads the spools loaded in the
+printer and works out the recipes.
+
+11
+00:00:42,472 --> 00:00:47,650
+Fir green is sixty percent blue and forty
+percent yellow.
+
+12
+00:00:48,050 --> 00:00:53,986
+Step three: one click, and the project opens
+in the slicer, already set up.
+
+13
+00:00:54,006 --> 00:00:59,650
+The spools, the mixes, the painting, and
+even a test palette.
+
+14
+00:01:00,050 --> 00:01:04,833
+And here is the result in the slicer: the
+blue and yellow layers alternate.
+
+15
+00:01:04,853 --> 00:01:08,675
+Fourteen hours of printing, one hundred and
+fifty-one grams,
+
+16
+00:01:08,695 --> 00:01:11,940
+and nine hundred and eighty-seven filament
+changes.
+
+17
+00:01:11,960 --> 00:01:15,770
+The printer didn't complain. It has
+principles.
+
+18
+00:01:16,170 --> 00:01:18,341
+Monsieur Duss can do much more.
+
+19
+00:01:18,361 --> 00:01:22,794
+It recognises almost anything: a zebra is
+striped, with hooves.
+
+20
+00:01:22,814 --> 00:01:24,702
+It offers thirty gradients.
+
+21
+00:01:24,722 --> 00:01:28,731
+It turns your photos into HueForge prints or
+lithophanes,
+
+22
+00:01:28,751 --> 00:01:33,650
+and it cuts models that are too big to fit
+your print bed.
+
+23
+00:01:34,050 --> 00:01:40,134
+The story as a comic: Nico wants a green fir
+tree, but he has no green spool.
+
+24
+00:01:40,154 --> 00:01:46,635
+His mini-me, Monsieur Duss, whispers the
+secret: blue plus yellow, layer by layer.
+
+25
+00:01:46,655 --> 00:01:49,647
+Does this already exist? I don't know.
+
+26
+00:01:49,667 --> 00:01:52,370
+So I'm giving it to you!
+
+27
+00:01:52,770 --> 00:01:55,641
+A big thank-you to Radu, aka Ratdoux,
+
+28
+00:01:55,661 --> 00:01:59,627
+the creator of Full Spectrum, whom Snapmaker
+hired.
+
+29
+00:01:59,647 --> 00:02:04,237
+And thanks to everyone before him who made
+the discoveries.
+
+30
+00:02:04,257 --> 00:02:07,988
+I'm only adding to it, to find practical
+things:
+
+31
+00:02:08,008 --> 00:02:12,090
+for me, and for you, if you're interested.
+
+32
+00:02:12,490 --> 00:02:14,438
+A word from Monsieur Duss.
+
+33
+00:02:14,458 --> 00:02:15,876
+These are my ideas,
+
+34
+00:02:15,896 --> 00:02:21,477
+with help from an artificial intelligence
+for the code, over whole nights.
+
+35
+00:02:21,497 --> 00:02:28,061
+Everything was tested on my own machines,
+bought with my own money. No sponsor, no ads.
+
+36
+00:02:28,081 --> 00:02:32,060
+It's free, and this is only the beginning.
+
+37
+00:02:32,460 --> 00:02:39,202
+Monsieur Duss is free, works offline, and is
+open source. Enjoy it, makers!
+
+38
+00:02:39,222 --> 00:02:44,882
+Monsieur Duss: seeing the world in colour,
+one layer at a time.
+
+39
+00:02:44,902 --> 00:02:49,940
+And this is only the beginning. Happy
+holidays!
+
