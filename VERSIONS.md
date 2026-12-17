@@ -4,6 +4,19 @@ Chaque modification du programme reçoit un numéro de version ici. Une copie de
 `I:\Monsieur Duss développement programme 2026 décembre\6 - Versions\`.
 Rien n'est publié (GitHub, forums, réseaux) sans l'accord de Nicolas Dussaugey.
 
+## v2.32 — 17/12/2026
+
+- **Dégradés Full Spectrum avec les bobines de ton choix** : le bouton ouvre une petite fenêtre où tu coches les bobines à mélanger (celles que tu as, hors service exclues) et le nombre de bobines par dégradé : 2, 3, 4 ou plus, ou « toutes les bobines cochées ensemble ». Exemple : noir → marron → or → blanc en un seul dégradé de 4 bobines. Chaque palier reste un mélange Full Spectrum (100 %, 85/15, 70/30…). Le choix est retenu par machine. Avec une seule bobine, pas de dégradé (couleur unie). Traduit en anglais, espagnol et chinois.
+
+## v2.31 — 17/12/2026
+
+- **Case « Mr Duss » à part**, en haut à droite, juste au-dessus du nom du fichier : le petit logo rond, « Mr Duss » et « Fabriquer un monde en couleur » écrits comme avec du filament (couleurs de bobines, lignes de couches, reflet du fil). La phrase est traduite (anglais, espagnol, chinois) et se réduit si la colonne est étroite.
+- **Démonstration filmée automatique** (pour les vidéos) : `MrDuss.exe --capture x.png modèle.3mf --demo <dossier>` pilote Mr Duss tout seul hors de l'écran (couleurs d'origine, proposition, dégradés Full Spectrum, bobines, langues, envoi au slicer), avec un curseur et des cadres de clic, et filme en 1920×1080 avec ffmpeg (variable MRDUSS_FFMPEG).
+
+## v2.30 — 17/12/2026
+
+- **Case en haut à droite** : un en-tête toujours visible avec le petit logo rond de Mr Duss et le titre « Fabriquer la vie en couleur » en dégradé de couleurs (traduit en anglais, espagnol et chinois). Le logo est intégré dans le programme.
+
 ## v2.29 — 17/12/2026
 
 - **Traduction de presque toute l'interface** (anglais, espagnol, chinois) : la colonne de droite (couleurs avant le slicer, bobines, propositions, boutons), les bulles d'aide, le panneau Mr Duss, la barre du bas, et la fenêtre peinture 3D couleur / plaque d'image (taille, couches, relief, découpe, plateau). Les listes déroulantes s'affichent traduites, sans changer leur valeur pour le programme.

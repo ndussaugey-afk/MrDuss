@@ -6,7 +6,7 @@ Published by **Nicolas Dussaugey**. Contact: mrduss.virtuel@gmail.com
 
 🌍 **[Français](README.md)** · **[中文](README.zh.md)**
 
-🎬 **[The video](Mr%20Duss%20-%20demo%20video.mp4)** (subtitles: English, French, Spanish, Chinese) · 📖 **[The comic](demo/Mr%20Duss%20-%20BD%20le%20secret%20du%20multicolore.png)** · ▶️ **[The animated demo](Mr%20Duss%20-%20demo%20(double-clic).html)** · 🌍 **[Summaries FR / EN / 中文](RESUMES.md)** · 🎨 **[One-page presentation](Mr%20Duss%20-%20presentation.html)** · 👉 **[See the demo: from the 3D model to Full Spectrum in the slicer](DEMO.en.md)**
+🎬 **[The software demo video](Mr%20Duss%20-%20demo%20du%20logiciel.mp4)** (subtitles: English, French, Spanish, Chinese) · 🎞️ **[The presentation video](Mr%20Duss%20-%20demo%20video.mp4)** ([on YouTube](https://youtu.be/ACCBCzna3cI)) · 📖 **[The comic](demo/Mr%20Duss%20-%20BD%20le%20secret%20du%20multicolore.png)** · ▶️ **[The animated demo](Mr%20Duss%20-%20demo%20(double-clic).html)** · 🌍 **[Summaries FR / EN / 中文](RESUMES.md)** · 🎨 **[One-page presentation](Mr%20Duss%20-%20presentation.html)** · 👉 **[See the demo: from the 3D model to Full Spectrum in the slicer](DEMO.en.md)**
 
 ## ⭐ Most important: the whole Full Spectrum range in the slicer
 
@@ -21,7 +21,7 @@ Published by **Nicolas Dussaugey**. Contact: mrduss.virtuel@gmail.com
    to paint, draw and write. Very handy!
 6. You can also do it **just before, in Monsieur Duss**: the brush section lets you paint, draw and write.
 
-The same sending also exists in the main window: the orange button "Send to the slicer with all the Full Spectrum colours" (! IMPORTANT).
+The same sending also exists in the main window: the orange button "Send to the slicer with all the Full Spectrum colours".
 
 > 🚧 **Monsieur Duss is still in development.**
 >
@@ -65,7 +65,8 @@ The same sending also exists in the main window: the orange button "Send to the 
   - coloured relief plate ("Peinture 3D couleur", 3D colour painting), with adjustable layer height.
 - **Cutting**: resize an STL, a 3MF or a plate and cut it into pieces (2 to 9, or to fit the print bed). The cuts are closed and the colours kept.
 - **It recognises almost anything**, from the shape or the file name: animals (striped zebra with hooves, black panther, horse, dog, cat…), about 80 everyday objects. Otherwise it looks for an image (on the PC or on Wikipedia) or asks you "What is it?".
-- **30 Full Spectrum gradients**: flat, waves, zigzag, spiral, diagonal, chevrons…
+- **Mr Duss box**: top right, the small logo and “Making a world in colour”, written as if with filament.
+- **30 Full Spectrum gradients, with the spools you choose**: tick your spools and the number of spools per gradient (2, 3, 4 or more, or all together); flat, waves, zigzag, spiral, diagonal, chevrons…
 - **Free art and modern art**: bands, waves, checkerboard, rays, spots, spiral; pop and neon, glitch, Mondrian style, dots and halftone.
 - **Logically defined colour**: from the name, the shape (cap, roof, foliage, trunk), the small details and the photo.
 - **Text, logo and relief**: coloured text (any font, bold, italic), logo in colour or in a single colour, placed with a frame with handles; relief (embossing) from 0.4 to 3 mm. Colours can be picked from the whole Full Spectrum range.

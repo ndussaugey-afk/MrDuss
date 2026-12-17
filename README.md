@@ -6,7 +6,7 @@ Déposé par **Nicolas Dussaugey**. Contact : mrduss.virtuel@gmail.com
 
 🌍 **[English](README.en.md)** · **[中文](README.zh.md)**
 
-🎬 **[La vidéo](Mr%20Duss%20-%20demo%20video.mp4)** · 📖 **[La BD](demo/Mr%20Duss%20-%20BD%20le%20secret%20du%20multicolore.png)** · ▶️ **[La démo animée](Mr%20Duss%20-%20demo%20(double-clic).html)** · 🌍 **[Résumés FR / EN / 中文](RESUMES.md)** · 🎨 **[La présentation en une page](Mr%20Duss%20-%20presentation.html)** · 👉 **[Voir la démo : du modèle 3D au Full Spectrum dans le slicer](DEMO.md)**
+🎬 **[La démo du logiciel en vidéo](Mr%20Duss%20-%20demo%20du%20logiciel.mp4)** (sous-titres FR, EN, ES, 中文) · 🎞️ **[La vidéo de présentation](Mr%20Duss%20-%20demo%20video.mp4)** ([sur YouTube](https://youtu.be/ACCBCzna3cI)) · 📖 **[La BD](demo/Mr%20Duss%20-%20BD%20le%20secret%20du%20multicolore.png)** · ▶️ **[La démo animée](Mr%20Duss%20-%20demo%20(double-clic).html)** · 🌍 **[Résumés FR / EN / 中文](RESUMES.md)** · 🎨 **[La présentation en une page](Mr%20Duss%20-%20presentation.html)** · 👉 **[Voir la démo : du modèle 3D au Full Spectrum dans le slicer](DEMO.md)**
 
 ## ⭐ Le plus important : toute la gamme Full Spectrum dans le slicer
 
@@ -21,7 +21,7 @@ Déposé par **Nicolas Dussaugey**. Contact : mrduss.virtuel@gmail.com
    pour peindre, dessiner et écrire. Très pratique !
 6. Tu peux aussi le faire **juste avant, dans Monsieur Duss** : la partie pinceau permet de peindre, de dessiner et d'écrire.
 
-Le même envoi existe aussi dans la fenêtre principale : le bouton orange « Envoyer au slicer avec toutes les couleurs Full Spectrum » (! IMPORTANT).
+Le même envoi existe aussi dans la fenêtre principale : le bouton orange « Envoyer au slicer avec toutes les couleurs Full Spectrum ».
 
 > 🚧 **Monsieur Duss est en cours de développement.**
 >
@@ -65,7 +65,8 @@ Le même envoi existe aussi dans la fenêtre principale : le bouton orange « En
   - plaque en relief colorée (peinture 3D couleur), avec la hauteur de couche réglable.
 - **Découpe** : redimensionner un STL, un 3MF ou une plaque et le couper en morceaux (2 à 9, ou selon la taille du plateau). Les coupes sont refermées et les couleurs gardées.
 - **Il reconnaît presque tout**, d'après la forme ou le nom du fichier : animaux (zèbre rayé avec sabots, panthère noire, cheval, chien, chat…), environ 80 objets du quotidien. Sinon, il cherche une image (sur le PC ou sur Wikipédia) ou il te demande « C'est quoi ? ».
-- **30 dégradés Full Spectrum** : à plat, en vagues, en zigzag, en spirale, en biais, en chevrons…
+- **Case Mr Duss** : en haut à droite, le petit logo et « Fabriquer un monde en couleur », écrits comme avec du filament.
+- **30 dégradés Full Spectrum, avec les bobines que tu choisis** : tu coches tes bobines et le nombre de bobines par dégradé (2, 3, 4 ou plus, ou toutes ensemble) ; à plat, en vagues, en zigzag, en spirale, en biais, en chevrons…
 - **Art libre et art moderne** : bandes, vagues, damier, rayons, taches, spirale ; pop et néon, glitch, façon Mondrian, pois et trame.
 - **Couleur définie logiquement** : d'après le nom, la forme (chapeau, toit, feuillage, tronc), les petits détails et la photo.
 - **Texte, logo et relief** : texte en couleur (toutes les polices, gras, italique), logo en couleurs ou d'une seule couleur, posés avec un cadre à poignées ; relief (embosser) de 0,4 à 3 mm. Couleurs au choix dans toute la gamme Full Spectrum.
