@@ -1,0 +1,22 @@
+﻿# Compilation
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+*.ico
+
+# Fichiers de test et captures
+*.png
+*.log
+
+# Clés et secrets : ne jamais publier (chacun met sa propre clé API)
+cle-api.txt
+*.key
+.env
+.env.*
+
+# images de la démo : à publier
+!demo/*.png
+
+!*.mp4
