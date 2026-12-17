@@ -1802,7 +1802,8 @@ namespace Viewer3D
             quick.Children.Add(btnWhat);
             // peinture 3D couleur et lithophanie : un clic, on choisit la photo, et elle s'ouvre directement dans la fenêtre « Plaque image »
             var btnHue = Btn("Peinture 3D couleur", "Choisis une photo : elle devient une plaque en couches de couleurs, à regarder de face\n" +
-                "(en couleur, en gris ou en noir et blanc), avec les couleurs de tes bobines et la découpe à la taille du plateau.", delegate { ImportForPlate(0); });
+                "(en couleur, en gris ou en noir et blanc), avec les couleurs de tes bobines et la découpe à la taille du plateau.", null);
+            btnHue.Click += delegate { PaintOrPlate(btnHue); };
             var btnLitho = Btn("Lithophanie", "Choisis une photo : elle devient une plaque fine à poser devant une lumière ;\n" +
                 "c'est l'épaisseur qui fait l'image (noir et blanc, ou en couleur).", delegate { ImportForPlate(3); });
             btnHue.Margin = new Thickness(3, 0, 0, 5); btnLitho.Margin = new Thickness(0, 0, 3, 5);
@@ -7442,6 +7443,24 @@ namespace Viewer3D
 
         /// <summary>Fenêtre « Plaque image » : la plaque créée s'ouvre dans Mr Duss avec ses couleurs.</summary>
         /// <summary>Boutons peinture 3D couleur / Lithophanie : choisir la photo, puis la fenêtre « Plaque image » sur ce type.</summary>
+        /// <summary>« Peinture 3D couleur » : avec un objet ouvert, propose d'abord le pinceau (couleurs Full Spectrum), puis la plaque photo (v2.33).</summary>
+        void PaintOrPlate(Button b)
+        {
+            if (_model == null || _model.TriangleCount == 0) { ImportForPlate(0); return; }
+            var cm = new ContextMenu { PlacementTarget = b, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+            var miPaint = new MenuItem { Header = Lang.Tr("Peindre l'objet 3D au pinceau, avec les couleurs Full Spectrum", false), FontWeight = FontWeights.Bold };
+            miPaint.Click += delegate
+            {
+                if (!_paintMode) TogglePaint();
+                _tool = "brush"; RefreshPaintPanel();
+                if (_paintBox != null) _paintBox.BringIntoView();
+            };
+            var miPlate = new MenuItem { Header = Lang.Tr("Faire une plaque peinte à partir d'une photo…", false) };
+            miPlate.Click += delegate { ImportForPlate(0); };
+            cm.Items.Add(miPaint); cm.Items.Add(miPlate);
+            cm.IsOpen = true;
+        }
+
         void ImportForPlate(int kind)
         {
             var dlg = new Microsoft.Win32.OpenFileDialog { Filter = ImageOps.OpenFilter, Title = kind >= 3 ? "Photo pour la lithophanie" : "Photo pour la peinture 3D couleur" };

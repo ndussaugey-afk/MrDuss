@@ -551,6 +551,8 @@ Dégradés Full Spectrum : choisis une machine et coche « Mélanges Full Spectr
 Propose des dégradés entre les bobines que tu choisis : 2, 3, 4 bobines ou plus (100 %, 85/15, 70/30… 100 %).|Suggests gradients between the spools you choose: 2, 3, 4 spools or more (100 %, 85/15, 70/30… 100 %).|Propone degradados entre las bobinas que elijas: 2, 3, 4 bobinas o más (100 %, 85/15, 70/30… 100 %).|在你选择的耗材之间生成渐变：2、3、4 卷或更多（100 %、85/15、70/30… 100 %）。
 ~ (hors service)| (out of service)| (fuera de servicio)|（停用）
 Fabriquer un monde en couleur|Making a world in colour|Fabricar un mundo en color|打造多彩世界
+Peindre l'objet 3D au pinceau, avec les couleurs Full Spectrum|Paint the 3D object with the brush, in Full Spectrum colours|Pintar el objeto 3D con el pincel, con los colores Full Spectrum|用画笔绘制 3D 物体，使用 Full Spectrum 颜色
+Faire une plaque peinte à partir d'une photo…|Make a painted plate from a photo…|Hacer una placa pintada a partir de una foto…|用照片制作彩色板…
 ℹ Pas encore de proposition de couleurs affichée : tout est compté sur la bobine 1. Clique sur « Couleurs d'origine » ou choisis une proposition pour voir la part de chaque bobine.|ℹ No colour suggestion shown yet: everything is counted on spool 1. Click “Original colours” or choose a suggestion to see each spool's share.|ℹ Todavía no se muestra ninguna propuesta de colores: todo se cuenta en la bobina 1. Haz clic en «Colores originales» o elige una propuesta para ver la parte de cada bobina.|ℹ 尚未显示配色方案：全部计入耗材 1。点击“原始颜色”或选择一个方案，即可查看每个耗材的用量。
 ~ » (|” (|» (|”（
 1 (sans coupe)|1 (no cut)|1 (sin corte)|1（不切割）
